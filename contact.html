@@ -1,11 +1,82 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=about.html#contact">
-  <title>About &amp; Contact — KVL.app</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — KVL</title>
+  <meta name="description" content="Ask about livestreaming your event. Send the date and venue and KVL will reply with a price.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d63a2a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261211">
 </head>
 <body>
-  <p>Redirecting to <a href="about.html#contact">About &amp; Contact</a>…</p>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">KVL</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav">
+        <a href="how-it-works.html">How it works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="live.html">Watch an event</a>
+        <a class="nav-cta" href="contact.html" aria-current="page">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-head">
+      <h1>Get a quote</h1>
+      <p>Tell us the date, the venue and what kind of event it is. We’ll reply with a price and let you know if we’re free.</p>
+    </section>
+
+    <section class="section wrap">
+      <div class="contact-layout">
+        <form class="contact-form" id="contact-form">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Phone <span>(optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Type of event
+            <select name="event">
+              <option>Wedding</option>
+              <option>Funeral</option>
+              <option>Religious ceremony</option>
+              <option>Birthday or anniversary</option>
+              <option>Party</option>
+              <option>Corporate event</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Date<input type="date" name="date"></label>
+          <label>Venue or town<input name="venue"></label>
+          <label class="full">Anything else we should know?<textarea name="message" placeholder="Number of guests, timings, which package you’re thinking of…"></textarea></label>
+          <button class="button" type="submit">Send enquiry</button>
+          <p class="form-note" id="form-note" role="status">This opens your email app with everything filled in.</p>
+        </form>
+
+        <aside class="contact-aside">
+          <div><h3>Email</h3><p><a class="link" href="mailto:Kevalsatish@gmail.com">Kevalsatish@gmail.com</a></p></div>
+          <div><h3>Based in</h3><p>Leicester, UK</p></div>
+          <div><h3>Prices</h3><p>From £299. <a class="link" href="pricing.html">See packages</a></p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 KVL · Leicester, UK</span>
+      <nav>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="mailto:Kevalsatish@gmail.com">Kevalsatish@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="script.js?v=20261211"></script>
 </body>
 </html>

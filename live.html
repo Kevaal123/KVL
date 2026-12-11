@@ -1,84 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Private KVL.app livestream for invited guests.">
-  <title>Watch Live - KVL.app</title>
+  <meta name="robots" content="noindex">
+  <title>Watch — KVL</title>
+  <meta name="description" content="Private KVL livestream for invited guests.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d63a2a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20260816-1">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261211">
 </head>
 <body class="live-page">
   <header class="site-header">
-    <a class="brand" href="index.html">KVL<span>.app</span></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
-      <a href="how-it-works.html">How It Works</a>
-      <a href="index.html#occasions">Events</a>
-      <a href="pricing.html">Pricing</a>
-      <a class="active" data-live-nav="true" href="live.html">Watch Live</a>
-      <a href="about.html">About Us</a>
-      <a href="about.html#contact">Contact</a>
-    </nav>
-    <a class="button small" href="about.html#contact">Book a Stream <b>&rarr;</b></a>
+    <div class="wrap">
+      <a class="brand" href="index.html">KVL</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav">
+        <a href="how-it-works.html">How it works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="live.html" aria-current="page">Watch an event</a>
+        <a class="nav-cta" href="contact.html">Get a quote</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="live-hero section">
-      <div class="live-hero-copy">
-        <span class="eyebrow live-eyebrow"><span class="live-dot"></span> PRIVATE EVENT RECORDING</span>
-        <h1 class="page-title">Wedding<br><em>Reception</em></h1>
-        <p>Watch the celebration from anywhere in the world.</p>
-      </div>
-      <div class="live-hero-mark" aria-hidden="true">KVL<span>.app</span></div>
+    <section class="wrap live-head">
+      <div class="kicker">Wedding reception · 15 August 2026</div>
+      <h1>Aman &amp; Cameron</h1>
     </section>
 
-    <section class="section live-section">
-      <div class="pin-gate glass-card" id="pin-gate">
-        <span class="feature-icon">&#9813;</span>
-        <span class="eyebrow">PRIVATE LIVESTREAM</span>
-        <h2>Enter your event PIN</h2>
-        <p>Enter your event PIN to continue.</p>
-        <form class="pin-form" id="pin-form">
-          <label for="event-pin">PIN</label>
-          <input id="event-pin" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
-          <button class="button" type="submit">Watch Recording <b>&rarr;</b></button>
-          <span class="form-note" id="pin-error" role="alert"></span>
-        </form>
+    <section class="wrap pin-gate" id="pin-gate">
+      <p>This is a private stream. Enter the PIN the couple shared with you.</p>
+      <form class="pin-form" id="pin-form">
+        <label for="event-pin">PIN</label>
+        <input id="event-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required>
+        <button class="button light" type="submit">Watch</button>
+        <span class="form-note" id="pin-error" role="alert"></span>
+      </form>
+    </section>
+
+    <section class="wrap" id="live-content" hidden>
+      <div class="live-player">
+        <iframe id="recorded-player" data-src="https://customer-qkwe88t0rzsqmnjy.cloudflarestream.com/8877bf72bafcaa616f01afc269d2845d/iframe?poster=https%3A%2F%2Fcustomer-qkwe88t0rzsqmnjy.cloudflarestream.com%2F8877bf72bafcaa616f01afc269d2845d%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&amp;startTime=54m12s" title="Aman and Cameron's wedding reception" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
       </div>
-
-      <div id="live-content" hidden>
-        <div class="live-player-heading"><span class="eyebrow">PRIVATE CLIENT RECORDING</span><span class="live-badge" id="live-status-badge" data-status="ended" aria-label="Recording available"><span class="live-dot"></span><span id="live-status-label">RECORDING</span></span></div>
-        <div class="live-player" aria-label="Private wedding reception recording">
-          <iframe id="recorded-player" src="https://customer-qkwe88t0rzsqmnjy.cloudflarestream.com/8877bf72bafcaa616f01afc269d2845d/iframe?poster=https%3A%2F%2Fcustomer-qkwe88t0rzsqmnjy.cloudflarestream.com%2F8877bf72bafcaa616f01afc269d2845d%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&amp;startTime=54m12s" loading="lazy" title="Wedding Reception recording" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
-        </div>
-
-        <article class="glass-card live-event-card">
-          <span class="eyebrow">WEDDING RECEPTION</span>
-          <h2>Aman &amp; Cameron</h2>
-          <p>15/08/26</p>
-        </article>
-
-        <div class="live-followup-grid">
-          <article class="glass-card live-share-card">
-            <div class="live-share-icon" aria-hidden="true">&nearr;</div>
-            <div class="live-share-copy"><span class="eyebrow">SHARE THE MOMENT</span><h3>Invite someone to watch</h3><p>Share this event page with invited friends and family. Recipients may need the event PIN to enter.</p></div>
-            <div class="live-share-actions"><button class="button" id="share-live-button" type="button">Share Live Stream <b>&nearr;</b></button><button class="outline-button" id="copy-live-button" type="button">Copy Private Link</button><span class="form-note" id="share-note" role="status"></span></div>
-          </article>
-
-          <article class="glass-card live-after-card"><span class="feature-icon">&#9719;</span><div><span class="eyebrow">AFTER THE EVENT</span><h3>Can't watch live?</h3><p>Missed part of the celebration? The recording may be available after the livestream ends.</p></div></article>
+      <div class="live-bar">
+        <span class="live-badge" id="live-status-badge" data-status="ended"><span class="live-dot"></span><span id="live-status-label">Recording</span></span>
+        <div class="share">
+          <button class="button light" id="share-live-button" type="button">Share</button>
+          <button class="button dark-outline" id="copy-live-button" type="button">Copy link</button>
+          <span class="form-note" id="share-note" role="status">They’ll need the PIN too.</span>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer live-footer"><div><a class="brand" href="index.html">KVL<span>.app</span></a><p>Professional livestreaming for every special moment.</p></div><div><h4>Quick Links</h4><a href="index.html">Home</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="live.html">Watch Live</a></div><div><h4>Contact</h4><a href="mailto:Kevalsatish@gmail.com">Kevalsatish@gmail.com</a><a href="about.html#contact">Get a quote</a><span>Leicester, United Kingdom</span></div><div class="footer-bottom">&copy; 2026 KVL.app. All rights reserved.</div></footer>
-  <script src="script.js?v=20260816-1"></script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Streamed by KVL · Leicester, UK</span>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Book KVL for your event</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="script.js?v=20261211"></script>
 </body>
 </html>
