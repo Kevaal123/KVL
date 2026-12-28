@@ -5,18 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact — KVL</title>
   <meta name="description" content="Ask about livestreaming your event. Send the date and venue and KVL will reply with a price.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d63a2a'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261211">
+  <link rel="canonical" href="https://kvl.app/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KVL">
+  <meta property="og:title" content="Contact — KVL">
+  <meta property="og:description" content="Ask about livestreaming your event. Send the date and venue and KVL will reply with a price.">
+  <meta property="og:url" content="https://kvl.app/contact.html">
+  <meta property="og:image" content="https://kvl.app/art/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffb81c">
+  <link rel="icon" href="art/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=20261228">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">KVL</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="how-it-works.html">How it works</a>
         <a href="pricing.html">Pricing</a>
         <a href="about.html">About</a>
@@ -26,18 +34,20 @@
     </div>
   </header>
 
-  <main>
-    <section class="wrap page-head">
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
       <h1>Get a quote</h1>
       <p>Tell us the date, the venue and what kind of event it is. We’ll reply with a price and let you know if we’re free.</p>
+      </div>
     </section>
 
-    <section class="section wrap">
+    <section class="wrap">
       <div class="contact-layout">
         <form class="contact-form" id="contact-form">
           <label>Your name<input name="name" required autocomplete="name"></label>
           <label>Email<input type="email" name="email" required autocomplete="email"></label>
-          <label>Phone <span>(optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
           <label>Type of event
             <select name="event">
               <option>Wedding</option>
@@ -52,8 +62,11 @@
           <label>Date<input type="date" name="date"></label>
           <label>Venue or town<input name="venue"></label>
           <label class="full">Anything else we should know?<textarea name="message" placeholder="Number of guests, timings, which package you’re thinking of…"></textarea></label>
-          <button class="button" type="submit">Send enquiry</button>
-          <p class="form-note" id="form-note" role="status">This opens your email app with everything filled in.</p>
+          <div class="full actions">
+            <button class="button" type="submit">Send enquiry</button>
+            <button class="button outline" type="button" id="copy-enquiry">Copy it instead</button>
+          </div>
+          <p class="form-note" id="form-note" role="status">Sending opens your email app with everything filled in. If you use webmail, copy the enquiry and paste it into an email to us.</p>
         </form>
 
         <aside class="contact-aside">
@@ -68,7 +81,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 KVL · Leicester, UK</span>
-      <nav>
+      <nav aria-label="Footer">
         <a href="how-it-works.html">How it works</a>
         <a href="pricing.html">Pricing</a>
         <a href="about.html">About</a>
@@ -77,6 +90,7 @@
       </nav>
     </div>
   </footer>
-  <script src="script.js?v=20261211"></script>
+  <script src="script.js?v=20261228"></script>
+  <script src="features.js?v=20261228"></script>
 </body>
 </html>

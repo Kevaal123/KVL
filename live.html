@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <title>Watch — KVL</title>
   <meta name="description" content="Private KVL livestream for invited guests.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d63a2a'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261211">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://kvl.app/live.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KVL">
+  <meta property="og:title" content="Watch — KVL">
+  <meta property="og:description" content="Private KVL livestream for invited guests.">
+  <meta property="og:url" content="https://kvl.app/live.html">
+  <meta property="og:image" content="https://kvl.app/art/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#33081a">
+  <link rel="icon" href="art/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=20261228">
 </head>
 <body class="live-page">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">KVL</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="how-it-works.html">How it works</a>
         <a href="pricing.html">Pricing</a>
         <a href="about.html">About</a>
@@ -27,7 +35,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="wrap live-head">
       <div class="kicker">Wedding reception · 15 August 2026</div>
       <h1>Aman &amp; Cameron</h1>
@@ -51,7 +59,7 @@
         <span class="live-badge" id="live-status-badge" data-status="ended"><span class="live-dot"></span><span id="live-status-label">Recording</span></span>
         <div class="share">
           <button class="button light" id="share-live-button" type="button">Share</button>
-          <button class="button dark-outline" id="copy-live-button" type="button">Copy link</button>
+          <button class="button outline" id="copy-live-button" type="button">Copy link</button>
           <span class="form-note" id="share-note" role="status">They’ll need the PIN too.</span>
         </div>
       </div>
@@ -61,12 +69,13 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>Streamed by KVL · Leicester, UK</span>
-      <nav>
+      <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="contact.html">Book KVL for your event</a>
       </nav>
     </div>
   </footer>
-  <script src="script.js?v=20261211"></script>
+  <script src="script.js?v=20261228"></script>
+  <script src="features.js?v=20261228"></script>
 </body>
 </html>

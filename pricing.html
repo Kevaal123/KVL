@@ -5,18 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing — KVL</title>
   <meta name="description" content="Livestreaming packages from £299. Every package includes an operator on site, a private PIN-protected page and a recording afterwards.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d63a2a'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261211">
+  <link rel="canonical" href="https://kvl.app/pricing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KVL">
+  <meta property="og:title" content="Pricing — KVL">
+  <meta property="og:description" content="Livestreaming packages from £299. Every package includes an operator on site, a private PIN-protected page and a recording afterwards.">
+  <meta property="og:url" content="https://kvl.app/pricing.html">
+  <meta property="og:image" content="https://kvl.app/art/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffb81c">
+  <link rel="icon" href="art/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=20261228">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">KVL</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="how-it-works.html">How it works</a>
         <a href="pricing.html" aria-current="page">Pricing</a>
         <a href="about.html">About</a>
@@ -26,16 +34,18 @@
     </div>
   </header>
 
-  <main>
-    <section class="wrap page-head">
-      <h1>Pricing</h1>
-      <p>Every package includes setup, a test stream, someone on site for the whole event, a private PIN-protected page and the recording afterwards.</p>
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Pricing</h1>
+        <p>Every package includes setup, a test stream, someone on site for the whole event, a private PIN-protected page and the recording afterwards.</p>
+      </div>
     </section>
 
-    <section class="section wrap">
+    <section class="wrap">
       <div class="packages">
         <article class="package">
-          <div class="tag"></div>
+          <div class="cams"><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg></div>
           <h2>Essentials</h2>
           <p class="for">Small ceremonies, funerals and family gatherings.</p>
           <div class="price">£299</div>
@@ -48,26 +58,28 @@
           <a class="button" href="contact.html?package=Essentials">Ask about Essentials</a>
         </article>
         <article class="package featured">
-          <div class="tag">What most weddings book</div>
+          <div class="cams"><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg></div>
           <h2>Premium</h2>
-          <p class="for">Weddings, birthdays and parties.</p>
+          <p class="for">Weddings, birthdays and parties. <strong>What most weddings book.</strong></p>
           <div class="price">£499</div>
           <ul>
             <li>2 cameras</li>
             <li>1080p stream</li>
+            <li>Private page with PIN</li>
             <li>Names and date on screen</li>
             <li>Recording for 14 days</li>
           </ul>
-          <a class="button" href="contact.html?package=Premium">Ask about Premium</a>
+          <a class="button light" href="contact.html?package=Premium">Ask about Premium</a>
         </article>
         <article class="package">
-          <div class="tag"></div>
+          <div class="cams"><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg></div>
           <h2>Deluxe</h2>
           <p class="for">Big days where you want every angle.</p>
           <div class="price">£799</div>
           <ul>
             <li>3–4 cameras</li>
             <li>1080p stream</li>
+            <li>Private page with PIN</li>
             <li>Names and date on screen</li>
             <li>Also streamed to YouTube or Facebook</li>
             <li>Recording for 30 days</li>
@@ -75,13 +87,14 @@
           <a class="button" href="contact.html?package=Deluxe">Ask about Deluxe</a>
         </article>
         <article class="package">
-          <div class="tag"></div>
+          <div class="cams"><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg><svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><rect width="30" height="28" rx="5"/><path d="M33 11l11-7v20l-11-7z"/></svg></div>
           <h2>Custom</h2>
           <p class="for">Multi-day events and large venues.</p>
           <div class="price">Quoted</div>
           <ul>
             <li>4+ cameras</li>
             <li>4K stream</li>
+            <li>Private page with PIN</li>
             <li>Dedicated director</li>
             <li>Custom graphics</li>
             <li>Recording kept as long as you like</li>
@@ -92,17 +105,46 @@
       <p class="small-print">Prices are per event. Travel outside Leicestershire is quoted separately.</p>
     </section>
 
-    <section class="section wrap">
-      <div class="section-head">
-        <h2>Add-ons</h2>
-        <p>Add any of these to a package.</p>
+    <section class="estimate-band">
+      <div class="wrap">
+        <h2>Work out your price</h2>
+        <form class="estimate" id="estimate">
+          <div>
+            <fieldset class="picks">
+              <legend>Package</legend>
+              <label><input type="radio" name="package" value="Essentials" data-price="299"><span>Essentials <b>£299</b></span></label>
+              <label><input type="radio" name="package" value="Premium" data-price="499" checked><span>Premium <b>£499</b></span></label>
+              <label><input type="radio" name="package" value="Deluxe" data-price="799"><span>Deluxe <b>£799</b></span></label>
+            </fieldset>
+            <fieldset class="addons">
+              <legend>Add-ons</legend>
+              <div class="addon">
+                <div><label for="add-cam">Extra camera, £100 each</label><p>One more angle, for example on the stage or the family table.</p></div>
+                <div class="stepper"><button type="button" data-step="-1" aria-label="One fewer camera">−</button><input id="add-cam" name="cameras" type="number" min="0" max="4" value="0" inputmode="numeric"><button type="button" data-step="1" aria-label="One more camera">+</button></div>
+              </div>
+              <div class="addon">
+                <div><label for="add-led">LED wall or projector feed, £150</label><p>Show the stream on screens inside the venue.</p></div>
+                <input id="add-led" type="checkbox" name="addon" value="LED wall or projector feed" data-price="150">
+              </div>
+              <div class="addon">
+                <div><label for="add-replay">Extended replay, £50</label><p>Keep the recording online for longer.</p></div>
+                <input id="add-replay" type="checkbox" name="addon" value="Extended replay" data-price="50">
+              </div>
+              <div class="addon">
+                <div><label for="add-public">Public platforms, £100</label><p id="public-note">Stream to YouTube or Facebook as well as your private page.</p></div>
+                <input id="add-public" type="checkbox" name="addon" value="Public platforms" data-price="100">
+              </div>
+            </fieldset>
+          </div>
+          <aside class="bill">
+            <p>Your estimate</p>
+            <output id="total">£499</output>
+            <ul id="bill-lines"><li><span>Premium</span><span>£499</span></li></ul>
+            <a class="button" id="estimate-cta" href="contact.html?package=Premium">Send this to KVL</a>
+            <small>Travel outside Leicestershire is extra. We’ll confirm the final price when we reply.</small>
+          </aside>
+        </form>
       </div>
-      <dl class="rows">
-        <div><dt>Extra camera</dt><dd>£100. One more angle, for example on the stage or the family table.</dd></div>
-        <div><dt>LED wall or projector feed</dt><dd>£150. Show the stream on screens inside the venue.</dd></div>
-        <div><dt>Extended replay</dt><dd>£50. Keep the recording online for longer.</dd></div>
-        <div><dt>Public platforms</dt><dd>£100. Stream to YouTube or Facebook as well as your private page.</dd></div>
-      </dl>
     </section>
   </main>
 
@@ -112,22 +154,23 @@
         <h2>Not sure which one?</h2>
         <p>Tell us about the event and we’ll suggest one.</p>
       </div>
-      <a class="button light" href="contact.html">Get a quote</a>
+      <a class="button" href="contact.html">Get a quote</a>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 KVL · Leicester, UK</span>
-      <nav>
+      <nav aria-label="Footer">
         <a href="how-it-works.html">How it works</a>
         <a href="pricing.html">Pricing</a>
         <a href="about.html">About</a>
+        <a href="live.html">Watch an event</a>
         <a href="contact.html">Contact</a>
-        <a href="mailto:Kevalsatish@gmail.com">Kevalsatish@gmail.com</a>
       </nav>
     </div>
   </footer>
-  <script src="script.js?v=20261211"></script>
+  <script src="script.js?v=20261228"></script>
+  <script src="features.js?v=20261228"></script>
 </body>
 </html>
