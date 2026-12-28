@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "kvl-watch",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "stream": { "binding": "STREAM" },
+  // Five PIN attempts a minute per visitor.
+  "ratelimits": [
+    { "name": "PIN_LIMIT", "namespace_id": "2601", "simple": { "limit": 5, "period": 60 } }
+  ]
+  // EVENT_PIN and VIDEO_ID are added in the dashboard as secrets, never here: this repository is public.
+}

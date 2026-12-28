@@ -1,8 +1,6 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 
-// Basic client-side access control only; use Cloudflare signed URLs or server-side authentication for stronger security.
-const EVENT_PIN = "2580";
 const CLOUDFLARE_LIFECYCLE_URL = 'https://customer-qkwe88t0rzsqmnjy.cloudflarestream.com/e6b760ce813b42de4fb8a2f5433dcaef/lifecycle';
 const LIVE_STATUS_KEY = 'kvl-live-input-has-started-session-v2';
 const CACHE_CLEANUP_VERSION = 'kvl-cache-cleanup-20260813-1';
@@ -128,30 +126,52 @@ shareLiveButton?.addEventListener('click', async () => {
 });
 
 if (pinGate && liveContent && pinForm) {
-  const unlockLivePage = () => {
+  // The PIN is checked by the Worker in /worker, which returns a temporary signed link to the video.
+  const PLAYER_PATTERN = /^https:\/\/customer-[a-z0-9]+\.cloudflarestream\.com\/[\w.-]+\/iframe$/;
+  const unlockLivePage = (access) => {
     pinGate.hidden = true;
     liveContent.hidden = false;
-    try { sessionStorage.setItem(liveAccessKey, 'granted'); } catch (_) {}
     if (recordedPlayer) {
-      recordedPlayer.src = recordedPlayer.dataset.src;
+      const start = recordedPlayer.dataset.start;
+      recordedPlayer.src = access.player + (start ? `?startTime=${start}` : '');
     } else {
       startLiveStatusChecks();
     }
   };
 
-  let hasAccess = false;
-  try { hasAccess = sessionStorage.getItem(liveAccessKey) === 'granted'; } catch (_) {}
-  if (hasAccess) unlockLivePage();
+  // Reloading the page keeps working until the link is close to running out.
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(liveAccessKey));
+    if (PLAYER_PATTERN.test(saved?.player) && saved.expires > Date.now() + 3600000) unlockLivePage(saved);
+  } catch (_) {}
 
-  pinForm.addEventListener('submit', (event) => {
+  const pinMessages = {
+    401: 'That PIN isn’t right. Check the message you were sent and try again.',
+    429: 'Too many tries. Wait a minute, then try again.'
+  };
+  const pinButton = pinForm.querySelector('button');
+  pinForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const enteredPin = pinForm.elements.pin.value.trim();
-    if (enteredPin === EVENT_PIN) {
-      pinError.textContent = '';
-      unlockLivePage();
-    } else {
-      pinError.textContent = 'That PIN isn’t right. Check the message you were sent and try again.';
-      pinForm.elements.pin.select();
+    pinError.textContent = '';
+    pinButton.disabled = true;
+    try {
+      const response = await fetch(pinForm.dataset.api, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: pinForm.elements.pin.value.trim() })
+      });
+      const access = response.ok ? await response.json() : null;
+      if (access && PLAYER_PATTERN.test(access.player)) {
+        try { sessionStorage.setItem(liveAccessKey, JSON.stringify(access)); } catch (_) {}
+        unlockLivePage(access);
+      } else {
+        pinError.textContent = pinMessages[response.status] || 'The video isn’t available right now. Please try again in a few minutes.';
+        pinForm.elements.pin.select();
+      }
+    } catch (_) {
+      pinError.textContent = 'We couldn’t check the PIN. Check your connection and try again.';
+    } finally {
+      pinButton.disabled = false;
     }
   });
 }

@@ -43,9 +43,9 @@
 
     <section class="wrap pin-gate" id="pin-gate">
       <p>This is a private stream. Enter the PIN the couple shared with you.</p>
-      <form class="pin-form" id="pin-form">
+      <form class="pin-form" id="pin-form" data-api="https://kvl-watch.SUBDOMAIN.workers.dev/">
         <label for="event-pin">PIN</label>
-        <input id="event-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required>
+        <input id="event-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="64" required>
         <button class="button light" type="submit">Watch</button>
         <span class="form-note" id="pin-error" role="alert"></span>
       </form>
@@ -53,7 +53,7 @@
 
     <section class="wrap" id="live-content" hidden>
       <div class="live-player">
-        <iframe id="recorded-player" data-src="https://customer-qkwe88t0rzsqmnjy.cloudflarestream.com/8877bf72bafcaa616f01afc269d2845d/iframe?poster=https%3A%2F%2Fcustomer-qkwe88t0rzsqmnjy.cloudflarestream.com%2F8877bf72bafcaa616f01afc269d2845d%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&amp;startTime=54m12s" title="Aman and Cameron's wedding reception" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
+        <iframe id="recorded-player" data-start="54m12s" title="Aman and Cameron's wedding reception" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
       </div>
       <div class="live-bar">
         <span class="live-badge" id="live-status-badge" data-status="ended"><span class="live-dot"></span><span id="live-status-label">Recording</span></span>
@@ -75,7 +75,7 @@
       </nav>
     </div>
   </footer>
-  <script src="script.js?v=20261228"></script>
+  <script src="script.js?v=20261229"></script>
   <script src="features.js?v=20261228"></script>
 </body>
 </html>
